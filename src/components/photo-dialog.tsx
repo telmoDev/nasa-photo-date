@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
 import type { Photo } from '../data/photos';
 import { PhotoDetails } from './photo-details';
+import { ShareButton } from './share-button';
 
 type PhotoDialogProps = { photo: Photo; children: (open: () => void) => ReactNode };
 
@@ -49,7 +50,14 @@ export function PhotoDialog({ photo, children }: PhotoDialogProps) {
             </button>
           </div>
           {/* Mounted only while open, so closing stops a playing video. */}
-          {isOpen && <PhotoDetails photo={photo} />}
+          {isOpen && (
+            <>
+              <PhotoDetails photo={photo} />
+              <div className="px-6 pb-6">
+                <ShareButton photo={photo} />
+              </div>
+            </>
+          )}
         </div>
       </dialog>
     </>

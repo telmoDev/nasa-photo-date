@@ -10,6 +10,7 @@ import {
 } from '../data/photos';
 import { PhotoCalendar } from './photo-calendar';
 import { PhotoCard } from './photo-card';
+import { ShareButton } from './share-button';
 
 type Result = { photo: Photo; age: number } | { error: string };
 
@@ -120,6 +121,9 @@ function BirthdayPhoto({ photo, age }: { photo: Photo; age: number }) {
         )}
       </h2>
       <PhotoCard key={photo.id} photo={photo} />
+      <div className="mt-6 flex justify-center">
+        <ShareButton key={photo.id} photo={photo} />
+      </div>
     </section>
   );
 }
