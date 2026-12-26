@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+@source not '../private';
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/* The page behind an open pop-up does not scroll. The backdrop does not cover the scrollbar's
+   space, so the background matches the darkened page. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  background: #4b4b4c;
+}
